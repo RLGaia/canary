@@ -46,3 +46,4 @@ dofile(DATA_DIRECTORY .. "/lib/others/family_pirate_death.lua") -- FAMILY: A Pir
 dofile(DATA_DIRECTORY .. "/lib/others/family_too_hot.lua") -- FAMILY: Too Hot to Handle (the crypt, the crystal shield, Warzone 7)
 dofile(DATA_DIRECTORY .. "/lib/others/family_within_the_tides.lua") -- FAMILY: Within the Tides Quest (Tarun, the palace princesses, the Asuri Talisman)
 dofile(DATA_DIRECTORY .. "/lib/others/family_podzilla.lua") -- FAMILY: The Rise of Podzilla Quest (Gunther, the sea journey, Atui, Two Lips, the Crimson Death Blossom)
+dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_years.lua") -- FAMILY: 25 Years of Tibia Quest (time machine, Time Travel Dungeon, pictures)

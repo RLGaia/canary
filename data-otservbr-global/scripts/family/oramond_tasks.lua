@@ -528,6 +528,10 @@ rat:register()
 -- The Mutated Glooth Plague --------------------------------------------
 local part = Action()
 function part.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	-- FAMILY: 25 Years of Tibia (2026-12-05): the same four parts repair the broken time machine.
+	if FamilyTwentyFive and FamilyTwentyFive.enabled() and toPosition and FamilyTwentyFive.mountPart(player, item, toPosition) then
+		return true
+	end
 	if not T.on() or not target or not target.getId or target:getId() ~= T.DEVICE then
 		return false
 	end
@@ -821,6 +825,10 @@ local hoe = Action()
 function hoe.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	-- Krailos Quest, Quenching the Thirst: golden quartzes (one hoe action for both; lib/others/family_krailos.lua)
 	if FamilyKrailos and target and FamilyKrailos.useHoe(player, target, toPosition) then
+		return true
+	end
+	-- 25 Years of Tibia (2026-12-05): the golden quartzes of the Time Travel Dungeon give a Tibia Coin.
+	if FamilyTwentyFive and target and FamilyTwentyFive.useHoe(player, target, toPosition) then
 		return true
 	end
 	if not T.on() or not target or not target.getId or target:getId() ~= T.FUNGUS then

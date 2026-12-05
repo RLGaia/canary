@@ -3164,6 +3164,10 @@ Storage = {
 		},
 		U12_80 = { -- update 12.80 - Reserved Storages 47801 - 47850
 			RoyalCostumeOutfits = {},
+			-- FAMILY: 25 Years of Tibia (2026-12-05; lib/others/family_twenty_five_years.lua); 47801-47810 of this block.
+			TwentyFiveYears = {
+				Questline = 47801, -- 1 time machine, 2 lion statue, 3 Secret Library, 4 Oramond (machine broken), 5 repaired
+			},
 		},
 		U12_90 = { -- update 12.90 - Reserved Storages 47851 - 47900
 			PrimalOrdeal = {
