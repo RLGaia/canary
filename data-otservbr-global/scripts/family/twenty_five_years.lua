@@ -140,3 +140,120 @@ for _, pair in ipairs(Y.PORTALS) do
 	portals:position(pair.b)
 end
 portals:register()
+
+-- ===== Part 2: Zao to old Thais =====
+local stageObjects = Action()
+function stageObjects.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	if toPosition == Y.LOCO_CRATE then
+		return Y.takeLoco(player)
+	elseif toPosition == Y.BLACK_SKULL then
+		return Y.takeBlackSkull(player)
+	elseif toPosition == Y.WREATH_STUMP then
+		return Y.takeWreath(player)
+	elseif toPosition == Y.EGGS then
+		return Y.takeFlask(player)
+	elseif toPosition == Y.COIN_BARREL then
+		return Y.takePlatinum(player)
+	elseif toPosition == Y.IRON_WALL.pos then
+		return Y.useIronWall(player)
+	elseif toPosition == Y.CALCANEA_BODY then
+		return Y.takeOncePerCharacter(player, "old-potion", Y.OLD_POTION, "You find an old health potion on the body.")
+	end
+	return Y.takeSkull(player, toPosition)
+end
+for _, pos in ipairs({ Y.LOCO_CRATE, Y.BLACK_SKULL, Y.WREATH_STUMP, Y.EGGS, Y.COIN_BARREL, Y.IRON_WALL.pos, Y.CALCANEA_BODY }) do
+	stageObjects:position(pos)
+end
+for _, spot in ipairs(Y.SKULL_SPOTS) do
+	stageObjects:position(spot.pos)
+end
+stageObjects:register()
+
+local platinum = Action()
+function platinum.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not toPosition or toPosition ~= Y.SLOT then
+		return false
+	end
+	return Y.useSlot(player, item)
+end
+platinum:id(Y.PLATINUM)
+platinum:register()
+
+local wreath = Action()
+function wreath.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() or not target or type(target) ~= "userdata" or not target.getId then
+		return false
+	end
+	return Y.adornSkull(player, item, target)
+end
+wreath:id(Y.WREATH)
+wreath:register()
+
+local bridal = Action()
+function bridal.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not enabled() then
+		return false
+	end
+	return Y.useBridalSkull(player)
+end
+bridal:id(Y.BRIDAL_SKULL)
+bridal:register()
+
+-- The blue fire (part 3) and the purple shortcut (after Lord Retro): our map gives them destinations.
+local gates = MoveEvent()
+function gates.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player or not enabled() then
+		return true
+	end
+	if position == Y.BLUE_FIRE then
+		if Y.blueFire then
+			return Y.blueFire(player, fromPosition)
+		end
+		player:teleportTo(fromPosition, true)
+		Y.msg(player, "The blue flames do not let you pass yet.")
+		return true
+	end
+	for _, s in ipairs(Y.SHORTCUTS) do
+		if position == s.pos then
+			if not Y.done(player) then
+				player:teleportTo(fromPosition, true)
+				Y.msg(player, "The forcefield does not let you pass yet.")
+				return true
+			end
+			player:teleportTo(s.to)
+			s.to:sendMagicEffect(CONST_ME_TELEPORT)
+			return true
+		end
+	end
+	return true
+end
+gates:type("stepin")
+gates:position(Y.BLUE_FIRE)
+for _, s in ipairs(Y.SHORTCUTS) do
+	gates:position(s.pos)
+end
+gates:register()
+
+local startup = GlobalEvent("FamilyTwentyFiveStartup")
+function startup.onStartup()
+	if not enabled() then
+		return true
+	end
+	local cleared = 0
+	for _, pos in ipairs({ Y.BLUE_FIRE, Y.SHORTCUTS[1].pos, Y.SHORTCUTS[2].pos }) do
+		local tile = Tile(pos)
+		for _, it in ipairs(tile and tile:getItems() or {}) do
+			if it:isTeleport() then
+				it:setDestination(Position(0, 0, 0)) -- the move event decides
+				cleared = cleared + 1
+			end
+		end
+	end
+	logger.info("[Family] 25 Years of Tibia: {} forcefields under script control", cleared)
+	return true
+end
+startup:register()

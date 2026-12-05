@@ -218,4 +218,5 @@ FamilyChangelog = {
 	{ "2026-12-03", "The Rise of Podzilla, part 3: protect the fledgling sprouts from pest bugs with the writhing masses' energy, hunt the pupated rootthings that hatch from the cocoons, and break the powergenerator in the Coin Toss maze with gold coins." },
 	{ "2026-12-03", "The Rise of Podzilla, part 4: the orbs at the bottom lead to The Rootkraken. Break the barriers with the writhing masses' energy, toss a gold coin on the powergenerator and beat The Rootkraken while the plant things grow angry. Two Lips gives the Rootwalker outfit; its addons come from a strange fruit and from Petaloid's tea trade." },
 	{ "2026-12-05", "25 Years of Tibia, part 1: the time machine under the north-east tower of Thais leads into Tibia's past. Pass the lion statue with a white silk flower, collect palette, album and blank papers, paint pictures, dig up a Tibia Coin and repair the broken time machine." },
+	{ "2026-12-05", "25 Years of Tibia, part 2: from Zao to old Thais. A wind-up loco, the black skull and its bridal wreath, painted seals, the skulls of Venore, the blessing and promotion portals and the commemorative platinum coin for the iron wall." },
 }

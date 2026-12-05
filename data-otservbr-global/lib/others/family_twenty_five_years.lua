@@ -29,6 +29,27 @@
 -- Ours: the messages not quoted, the squares you arrive on, how close you must stand to paint (3 squares), a second
 -- palette/album/gauge/tube only when you carry none, the lion statue on the far side letting you back without the
 -- flower.
+--
+-- Part 2 (2026-12-05): Till Death Do Us Part, Player vs. Player, Journey Onwards.
+--   * Zao: the crate next to the arrival (our map 33558,31004,11) gives a wind-up loco every 20 hours, also after the
+--     quest (BR). Yalahar: the black skull (33552,31039,11) until the quest is done (BR), the bridal wreath from the tree
+--     stump (33564,31032,11); the wreath on the black skull makes a bridal black skull, which shows hearts every 30 s
+--     (EN messages). Svargrond: the flask with paint from the eggs (33487,31044,11) for the three baby seals (EN: "paint
+--     3 of them"; it opens nothing), the floating green flask in the water gives a blank paper (EN/BR). Liberty Bay: an
+--     obsidian knife on the dragon (33463,31027,11) and a blessed wooden stake on the vampire (33496,31011,11) give,
+--     between them, demon dust, green dragon leather, hardened bone, lizard leather, minotaur leather, a perfect
+--     behemoth fang and vampire dust (BR list; which tool gives which, and once per character, ours).
+--   * The portal out of Liberty Bay costs 5 soul points each time (EN, with its message); the portal from Ankrahmun to
+--     Darashia needs the five regular blessings (BR/EN); the portal from Venore to Edron needs a promotion (BR/EN) and
+--     the six skulls (EN: "once you have all the skulls"; they are rewards, BR, so they stay with you).
+--   * Venore skulls (BR squares): green in the barrel, red in the dead human, yellow in the box, white in the coffin,
+--     orange in the pile of bones; two more blank papers (Darashia chest, Venore box).
+--   * Kazordoon: the commemorative platinum coin from the barrel (33433,31065,13) into the insertion slot (33468,31056,13)
+--     opens the iron wall (33476,31057,13) to the portal to old Thais (BR/EN).
+--   * Calcanea (through Frodo's forcefield, already on our map): the old health potion from the dead human (33408,31021,11;
+--     EN one square south), once per character (ours).
+--   * The blue fire of old Thais (33449,31015,14) waits for part 3 (MUD); the purple shortcut forcefields (33416,31008,14
+--     and 33495,31018,8, our map gives them destinations) open only after Lord Retro (BR/EN).
 Family = Family or {}
 Family.twentyFiveYears = true
 
@@ -76,8 +97,9 @@ Y.TUBE_CHEST = Position(33476, 31001, 10)
 Y.VALVES = { Position(33475, 31046, 10), Position(33482, 31046, 10) } -- our map (EN: one square south-east of each)
 Y.VALVE_BACK = 5 * 60 -- EN
 
--- Blank paper (BR/EN spots; the floating bottle of the Svargrond area follows in part 2).
+-- Blank paper (BR/EN spots).
 Y.PAPERS = {
+	Position(33472, 31044, 11), -- the floating green flask (Svargrond)
 	Position(33565, 31028, 8), -- the coffin with the blue flower
 	Position(33548, 31051, 9), -- the tree trunk
 	Position(33516, 30994, 10), -- the drawers (Roshamuul)
@@ -95,6 +117,48 @@ Y.PORTALS = {
 	{ a = Position(33547, 30998, 8), b = Position(33526, 31014, 9) }, -- Kilmaresh -> Secret Library (Take a Picture!)
 	{ a = Position(33465, 31039, 9), b = Position(33464, 31054, 10) }, -- Krailos -> Oramond (Back and Forth): Tibia Coin
 	{ a = Position(33570, 30993, 10), b = Position(33564, 31000, 11) }, -- Fiehonja -> Zao (Till Death Do Us Part)
+	{ a = Position(33490, 31012, 11), b = Position(33463, 30999, 12) }, -- Liberty Bay -> Tiquanda (Player vs. Player): 5 soul
+	{ a = Position(33547, 31058, 12), b = Position(33523, 31062, 12) }, -- Ankrahmun -> Darashia: five blessings
+	{ a = Position(33410, 31029, 12), b = Position(33448, 31006, 13) }, -- Venore -> Edron (Journey Onwards): promotion, skulls
+	{ a = Position(33476, 31067, 13), b = Position(33384, 31064, 14) }, -- Kazordoon -> old Thais
+}
+Y.PORTAL_QUESTLINE = { [1] = 3, [2] = 4, [3] = 6, [4] = 7, [5] = 8, [6] = 9, [7] = 10 }
+Y.SOUL_COST = 5 -- EN
+Y.BLESSINGS = { 2, 3, 4, 5, 6 } -- the five regular blessings
+Y.SKULLS = { 37335, 37341, 37338, 37339, 37337, 37340 } -- black, green, red, yellow, white, orange
+
+Y.LOCO_CRATE = Position(33558, 31004, 11)
+Y.LOCO = 37398
+Y.LOCO_COOLDOWN = 20 * 60 * 60 -- BR
+Y.BLACK_SKULL = Position(33552, 31039, 11)
+Y.WREATH_STUMP = Position(33564, 31032, 11)
+Y.WREATH, Y.BRIDAL_SKULL = 37336, 37342
+Y.EGGS = Position(33487, 31044, 11)
+Y.PAINT_FLASK = 7253
+Y.SEALS = { Position(33493, 31066, 11), Position(33503, 31044, 11), Position(33509, 31054, 11) }
+Y.SEAL, Y.SEAL_PAINTED = 7178, 7252
+Y.BOTTLE = Position(33472, 31044, 11)
+Y.DRAGON_CORPSE, Y.VAMPIRE_CORPSE = Position(33463, 31027, 11), Position(33496, 31011, 11)
+Y.KNIFE, Y.STAKE = 5908, 5942
+Y.KNIFE_LOOT = { 5877, 5876, 5878, 5925, 5893 } -- green dragon leather, lizard and minotaur leather, hardened bone, behemoth fang
+Y.STAKE_LOOT = { 5905, 5906 } -- vampire dust, demon dust
+Y.SKULL_SPOTS = {
+	{ pos = Position(33477, 31036, 12), id = 37341, text = "a green skull in the barrel" },
+	{ pos = Position(33459, 31063, 12), id = 37338, text = "a red skull on the dead human" },
+	{ pos = Position(33434, 31053, 12), id = 37339, text = "a yellow skull in the box" },
+	{ pos = Position(33420, 31056, 12), id = 37337, text = "a white skull in the coffin" },
+	{ pos = Position(33407, 31035, 12), id = 37340, text = "an orange skull among the bones" },
+}
+Y.COIN_BARREL = Position(33433, 31065, 13)
+Y.PLATINUM = 37410
+Y.SLOT = Position(33468, 31056, 13)
+Y.IRON_WALL = { pos = Position(33476, 31057, 13), north = Position(33476, 31056, 13), south = Position(33476, 31058, 13) }
+Y.CALCANEA_BODY = Position(33408, 31021, 11)
+Y.OLD_POTION = 37708
+Y.BLUE_FIRE = Position(33449, 31015, 14)
+Y.SHORTCUTS = {
+	{ pos = Position(33416, 31008, 14), to = Position(33496, 31018, 8) },
+	{ pos = Position(33495, 31018, 8), to = Position(33416, 31009, 14) },
 }
 
 function Y.enabled()
@@ -231,6 +295,27 @@ function Y.portalTarget(player, pos)
 				end
 			elseif i == 3 and not Y.kv(player):get("machine-repaired") then
 				return nil, "The portal flickers. Repair the time machine first."
+			elseif i == 4 then -- EN: 5 soul points each time
+				if player:getSoul() < Y.SOUL_COST then
+					return nil, "Your soul is too weak to venture further into Tibia's past."
+				end
+				player:addSoul(-Y.SOUL_COST)
+				msg(player, "Venturing forth into Tibia's past only costs you a small part of your soul. Go for it!") -- EN
+			elseif i == 5 then
+				for _, b in ipairs(Y.BLESSINGS) do
+					if not player:hasBlessing(b) then
+						return nil, "Only those protected by the five blessings may pass this portal."
+					end
+				end
+			elseif i == 6 then
+				if not player:isPromoted() then
+					return nil, "Only promoted adventurers may pass this portal."
+				end
+				for _, id in ipairs(Y.SKULLS) do
+					if player:getItemCount(id) < 1 then
+						return nil, "The portal does not let you pass. You need the black, green, red, yellow, white and orange skulls."
+					end
+				end
 			end
 			return arrival(pair.b), i
 		end
@@ -248,13 +333,14 @@ function Y.enterPortal(player, pos, fromPosition)
 	end
 	player:teleportTo(to)
 	to:sendMagicEffect(CONST_ME_TELEPORT)
+	if step and Y.PORTAL_QUESTLINE[step] then
+		Y.raise(player, Y.PORTAL_QUESTLINE[step])
+	end
 	if step == 1 then
-		Y.raise(player, 3)
 		if player.addTitle then
 			player:addTitle(92) -- Time Traveller (BR: on passing this portal)
 		end
 	elseif step == 2 then
-		Y.raise(player, 4)
 		local kv = Y.kv(player)
 		if not kv:get("machine-broken") then
 			kv:set("machine-broken", true)
@@ -395,10 +481,173 @@ function Y.fillAlbum(player, picture, album)
 	return true
 end
 
+-- ===== Part 2 objects =====
+function Y.takeLoco(player)
+	local kv = Y.kv(player)
+	local now = os.time()
+	if now - (kv:get("loco-time") or 0) < Y.LOCO_COOLDOWN then
+		msg(player, "The crate is empty.")
+		return true
+	end
+	kv:set("loco-time", now)
+	player:addItem(Y.LOCO, 1)
+	msg(player, "You find a wind-up loco in the crate.")
+	return true
+end
+
+function Y.takeBlackSkull(player)
+	if Y.done(player) then
+		msg(player, "The skull does not move.")
+		return true
+	end
+	return giveOnce(player, Y.SKULLS[1], "You take the black skull.", "You already carry a black skull.")
+end
+
+function Y.takeWreath(player)
+	return giveOnce(player, Y.WREATH, "You find a bridal wreath in the tree stump.")
+end
+
+function Y.takeFlask(player)
+	return giveOnce(player, Y.PAINT_FLASK, "You find a flask with paint in the nest.")
+end
+
+function Y.takeOncePerCharacter(player, key, id, text)
+	local kv = Y.kv(player)
+	if kv:get(key) then
+		msg(player, "You find nothing else.")
+		return true
+	end
+	kv:set(key, true)
+	player:addItem(id, 1)
+	msg(player, text)
+	return true
+end
+
+function Y.takeSkull(player, pos)
+	for _, spot in ipairs(Y.SKULL_SPOTS) do
+		if spot.pos == pos then
+			return giveOnce(player, spot.id, "You find " .. spot.text .. ".", "You already carry this skull.")
+		end
+	end
+	return false
+end
+
+function Y.takePlatinum(player)
+	if Y.kv(player):get("slot-paid") then
+		msg(player, "The barrel is empty.")
+		return true
+	end
+	return giveOnce(player, Y.PLATINUM, "You find a commemorative platinum coin in the barrel.")
+end
+
+function Y.useSlot(player, item)
+	if item:getId() ~= Y.PLATINUM then
+		return false
+	end
+	item:remove(1)
+	Y.kv(player):set("slot-paid", true)
+	Y.SLOT:sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	msg(player, "The coin rattles down the slot. Somewhere a mechanism clicks.")
+	return true
+end
+
+function Y.useIronWall(player)
+	local pos = player:getPosition()
+	if pos.y > Y.IRON_WALL.pos.y then
+		player:teleportTo(Y.IRON_WALL.north)
+	elseif Y.kv(player):get("slot-paid") then
+		player:teleportTo(Y.IRON_WALL.south)
+	else
+		msg(player, "The iron wall does not move. There is a slot in the wall to the west.")
+		return true
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+
+-- The flask with paint on a baby seal of the dungeon (EN; upstream's Ice Islands script calls this first).
+function Y.paintSeal(player, target, toPosition)
+	if not Y.enabled() or not target or not target.getId or target:getId() ~= Y.SEAL or not Y.inDungeon(toPosition) then
+		return false
+	end
+	target:transform(Y.SEAL_PAINTED)
+	toPosition:sendMagicEffect(CONST_ME_GREEN_RINGS)
+	player:say("You painted a baby seal.", TALKTYPE_MONSTER_SAY) -- upstream's Ice Islands line
+	local where = Position(toPosition.x, toPosition.y, toPosition.z)
+	addEvent(function()
+		local tile = Tile(where)
+		local seal = tile and tile:getItemById(Y.SEAL_PAINTED)
+		if seal then
+			seal:transform(Y.SEAL)
+		end
+	end, 30 * 1000)
+	return true
+end
+
+-- Obsidian knife on the dragon, blessed wooden stake on the vampire (BR; skinning.lua calls this first).
+function Y.skinCorpse(player, item, toPosition)
+	if not Y.enabled() or not toPosition or not Y.inDungeon(toPosition) then
+		return false
+	end
+	local loot, key
+	if item:getId() == Y.KNIFE and toPosition == Y.DRAGON_CORPSE then
+		loot, key = Y.KNIFE_LOOT, "corpse-dragon"
+	elseif item:getId() == Y.STAKE and toPosition == Y.VAMPIRE_CORPSE then
+		loot, key = Y.STAKE_LOOT, "corpse-vampire"
+	else
+		return false
+	end
+	local kv = Y.kv(player)
+	if kv:get(key) then
+		msg(player, "There is nothing left to take.")
+		return true
+	end
+	kv:set(key, true)
+	for _, id in ipairs(loot) do
+		player:addItem(id, 1)
+	end
+	toPosition:sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	msg(player, "The memory of the creature leaves you a few precious remains.")
+	return true
+end
+
+function Y.adornSkull(player, wreath, skull)
+	if skull:getId() ~= Y.SKULLS[1] then
+		return false
+	end
+	wreath:remove(1)
+	skull:transform(Y.BRIDAL_SKULL)
+	player:getPosition():sendMagicEffect(CONST_ME_HEARTS)
+	msg(player, "You adorn the black skull with the bridal wreath. It seems to like it. It looks considerably happier at least.") -- EN/BR
+	return true
+end
+
+function Y.useBridalSkull(player)
+	local kv = Y.kv(player)
+	local now = os.time()
+	if now - (kv:get("bridal-time") or 0) < 30 then -- EN
+		return true
+	end
+	kv:set("bridal-time", now)
+	player:getPosition():sendMagicEffect(CONST_ME_HEARTS)
+	msg(player, "The black skull still loves its bridal wreath. So cute.") -- EN
+	return true
+end
+
 -- Quest log (texts ours).
 function Y.describe(player)
 	local q = Y.get(player)
-	if q >= 5 then
+	if q >= 10 then
+		return "You reached the old Thais of Tibia's past. Frodo's forcefield leads to Calcanea, the last picture of your album. Fill the album; then the blue fire in the north-east of old Thais leads on."
+	elseif q == 9 then
+		return "In the Kazordoon area, a barrel holds a commemorative platinum coin. Put it into the slot west of the iron wall, then use the wall; the portal behind it leads to old Thais."
+	elseif q == 8 then
+		return "Gather the skulls of Venore: green in a barrel, red on a dead human, yellow in a box, white in a coffin and orange among bones. With all six skulls and a promotion, the portal to the north leads on."
+	elseif q == 7 then
+		return "Walk through the jungle and the desert. The portal in the south only lets those with the five blessings pass."
+	elseif q == 6 then
+		return "The crate next to you holds a wind-up loco. Take the black skull of the Yalahar area and look for a bridal wreath. The portal in the Liberty Bay area costs a little of your soul each time."
+	elseif q >= 5 then
 		return "The time machine works again. The portal in the Fiehonja area leads further into Tibia's past. Fill your picture album: look at it to see which picture it misses next, paint it with palette and brushes on a blank paper near that place and use the picture on the album."
 	elseif q == 4 then
 		return "The time machine broke. Repair it with a bronze gear wheel (the golems carry them), a copper valve from the brighter valves on the pipes, the calibrated indicator gauge from the pile of rubbish and the glass tube from the chest to the north."

@@ -130,6 +130,10 @@ function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	if FamilyBloodBrothers and FamilyBloodBrothers.onStake and FamilyBloodBrothers.onStake(player, item, target) then
 		return true
 	end
+	-- FAMILY: 25 Years of Tibia (scripts/family/twenty_five_years.lua): the knife and the stake on the dungeon's dragon and vampire
+	if FamilyTwentyFive and FamilyTwentyFive.skinCorpse(player, item, toPosition) then
+		return true
+	end
 	local topItem = false
 	local skin = config[item.itemid][target.itemid]
 	local tile = Tile(toPosition)

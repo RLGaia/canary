@@ -8,6 +8,10 @@ end
 
 local icePaint = Action()
 function icePaint.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	-- FAMILY: 25 Years of Tibia (lib/others/family_twenty_five_years.lua): the baby seals of the Time Travel Dungeon
+	if FamilyTwentyFive and FamilyTwentyFive.paintSeal(player, target, toPosition) then
+		return true
+	end
 	if target.itemid ~= 7178 then
 		return false
 	end
