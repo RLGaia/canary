@@ -69335,6 +69335,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="500"/>
 	</item>
+	<!-- FAMILY: named for the Lord Retro fight (TibiaWiki EN "Ignore Button", id 37169); upstream had no entry -->
+	<item id="37169" article="an" name="ignore button"/>
 	<item id="37170" name="unremarkable hammer">
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="Charge it by using it on (handing it to) a Community Manager of your choice"/>

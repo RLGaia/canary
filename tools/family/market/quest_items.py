@@ -87,6 +87,9 @@ NOT_QUEST = {
 
 # Quest ingredients with no other source on this server: they get sell offers too (reviewed by hand).
 ASKED_FOR = {
+    21757: "25 Years of Tibia: calibrated indicator gauge (family_twenty_five_years.lua names it in a table, 2026-12-05)",
+    21758: "25 Years of Tibia: copper valve (family_twenty_five_years.lua names it in a table, 2026-12-05)",
+    37398: "25 Years of Tibia: wind-up loco from the Zao crate (family_twenty_five_years.lua names it in a field, 2026-12-05)",
     46628: "The Rise of Podzilla reward (family_podzilla.lua names it in a table, 2026-12-03)",
     48515: "Rootwalker addon item from Petaloid (family_podzilla.lua names it in a table, 2026-12-03)",
     36543: "Too Hot to Handle Quest tool (family_too_hot.lua names it in a field, 2026-11-29)",

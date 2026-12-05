@@ -691,6 +691,8 @@ return {
 	[21203] = true, -- glooth bag
 	[21333] = true, -- belongings of a deceased
 	[21470] = true, -- simple arrow
+	[21757] = true, -- calibrated indicator gauge
+	[21758] = true, -- copper valve
 	[21766] = true, -- glass tube
 	[21801] = true, -- seacrest hair
 	[21975] = true, -- peacock feather fan
@@ -788,6 +790,7 @@ return {
 	[35609] = true, -- amethyst necklace
 	[36543] = true, -- chisel
 	[36544] = true, -- brush
+	[37398] = true, -- wind-up loco
 	[44179] = true, -- bottled dragon breath
 	[46628] = true, -- amber crusher
 	[48115] = true, -- taiyaki

@@ -48,7 +48,7 @@
 --     opens the iron wall (33476,31057,13) to the portal to old Thais (BR/EN).
 --   * Calcanea (through Frodo's forcefield, already on our map): the old health potion from the dead human (33408,31021,11;
 --     EN one square south), once per character (ours).
---   * The blue fire of old Thais (33449,31015,14) waits for part 3 (MUD); the purple shortcut forcefields (33416,31008,14
+--   * The blue fire of old Thais (33449,31015,14) leads to MUD (part 3: family_twenty_five_retro.lua); the purple shortcut forcefields (33416,31008,14
 --     and 33495,31018,8, our map gives them destinations) open only after Lord Retro (BR/EN).
 Family = Family or {}
 Family.twentyFiveYears = true
@@ -637,7 +637,11 @@ end
 -- Quest log (texts ours).
 function Y.describe(player)
 	local q = Y.get(player)
-	if q >= 10 then
+	if q >= 20 then
+		return "You defeated Lord Retro in his game of four rooms and earned the Formal Dress outfit. His treasure may hold a brass button and a decorative plume for its addons. The purple forcefields now take you between old Thais and the werelions."
+	elseif q >= 11 then
+		return "MUD sent you to Lord Retro's lever room. Pull the lever with your team in the lanes. Keep your counter low next to the Community Manager and play through Rookgaard, Thais castle, the Demon Oak and Ferumbras' Citadel."
+	elseif q >= 10 then
 		return "You reached the old Thais of Tibia's past. Frodo's forcefield leads to Calcanea, the last picture of your album. Fill the album; then the blue fire in the north-east of old Thais leads on."
 	elseif q == 9 then
 		return "In the Kazordoon area, a barrel holds a commemorative platinum coin. Put it into the slot west of the iron wall, then use the wall; the portal behind it leads to old Thais."
