@@ -78,7 +78,7 @@ def build():
             if x in (px0, px1) or y in (py0, py1):
                 put(x, y, FILL)
     # stage 3
-    put(CHEST_POS[0], CHEST_POS[1], DIRT, [(CHEST, OBJECT_AID)])
+    put(CHEST_POS[0], CHEST_POS[1], DIRT, [(CHEST, 100)])  # action id 100: cannot be moved (2026-12-08; the script uses the square)
     for (x, y) in TRAPS:
         put(x, y, DIRT, [TRAP])
     for (x, y) in BUTTONS:

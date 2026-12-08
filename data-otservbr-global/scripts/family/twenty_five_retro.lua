@@ -47,7 +47,7 @@ function chest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 	return R.takeHammer(player)
 end
-chest:aid(R.OBJECT_AID)
+chest:position(R.STAGES[3].chest) -- the chest carries action id 100 so nobody can carry it off (2026-12-08)
 chest:register()
 
 local fightItems = Action()

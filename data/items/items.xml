@@ -77129,6 +77129,10 @@ Granted by TibiaGoals.com"/>
 		<attribute key="decayTo" value="44670"/>
 		<attribute key="containersize" value="20"/>
 	</item>
+	<!-- FAMILY: 20 Years a Cook, TibiaWiki BR (9.00 oz, gone after 5 minutes: the script) -->
+	<item id="44677" article="a" name="ley triangulator">
+		<attribute key="weight" value="900"/>
+	</item>
 	<item id="44684" article="" name="remains of mitmah vanguard">
 		<attribute key="duration" value="60"/>
 		<attribute key="decayTo" value="0"/>
@@ -77220,6 +77224,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="300"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>
+	<!-- FAMILY: 20 Years a Cook, the Teleport Controller in the Bulltaur Lair (TibiaWiki BR) -->
+	<item fromid="44719" toid="44720" article="a" name="teleport controller"/>
 	<item id="44743" article="a" name="Nimmersatt's seal">
 		<attribute key="loottype" value="creature products" />
 		<attribute key="primarytype" value="creature products" />

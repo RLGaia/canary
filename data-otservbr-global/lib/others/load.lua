@@ -50,3 +50,4 @@ dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_years.lua") -- FAMILY: 
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_retro.lua") -- FAMILY: 25 Years of Tibia Quest (MUD, Lord Retro, Formal Dress)
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook.lua") -- FAMILY: 20 Years a Cook Quest
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook_part2.lua") -- FAMILY: 20 Years a Cook Quest, missions 4-6
+dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook_part3.lua") -- FAMILY: 20 Years a Cook Quest, missions 7-8

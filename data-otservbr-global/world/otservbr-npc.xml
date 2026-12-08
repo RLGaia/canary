@@ -3284,4 +3284,8 @@
 	<npc centerx="32973" centery="32078" centerz="8" radius="1">
 		<npc name="The Draccoon" x="0" y="0" z="8" spawntime="60" />
 	</npc>
+	<!-- FAMILY: 20 Years a Cook (2026-12-08): the Secretive Rascoohan north of Ankrahmun (TibiaWiki BR square) -->
+	<npc centerx="33181" centery="32773" centerz="7" radius="1">
+		<npc name="Secretive Rascoohan" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 </npcs>

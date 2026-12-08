@@ -7,6 +7,8 @@
 #     ten levers in two rows of five, BR).
 #   * Doctor Rudebert Evul: a dock with a paddle as the lever (BR), his house, three cellars (BR: floors -1 to -3;
 #     ours: three rooms on this floor, reached by forcefields).
+#   * The Serpentine Heist (part 3): the lever room behind the Ankrahmun trashcan and the tower's treasure vault (BR: a
+#     lever room for five; the vault is where the Draccoon arrives), at 33451-33476,31494-31518.
 # Every room has a way out (forcefield, action id 48828). Squares, sizes, grounds and the machine's look are ours.
 # Positions must match FamilyCook in data-otservbr-global/lib/others/family_twenty_years_cook.lua.
 #
@@ -43,6 +45,14 @@ EXITS = [(33434, 31509), (33410, 31496), (33420, 31515), (33448, 31501),  # out 
          (33439, 31511)]  # out of the doctor's house
 CELLAR_DOWN = (33446, 31505)  # the doctor's cellar door
 CELLAR_UP = [(33412, 31528), (33427, 31528), (33442, 31528)]
+
+AREA2 = (33451, 31494, 33476, 31518)
+SERP_LEVER_ROOM = (33453, 31496, 33461, 31501)
+SERP_LEVER = (33453, 31499)
+VAULT = (33453, 31504, 33470, 31516)
+SANDSTONE = 10145  # dungeon floor, as in the time travel dungeon
+CHEST = 4073  # treasure chest (cannot be moved)
+EXITS2 = [(33461, 31496), (33470, 31516)]
 
 
 def build():
@@ -87,6 +97,18 @@ def build():
     put(CELLAR_DOWN[0], CELLAR_DOWN[1], STONE, [(FORCEFIELD, EXIT_AID)])
     for (x, y) in CELLAR_UP:
         put(x, y, STONE, [(FORCEFIELD, EXIT_AID)])
+    # part 3: the Serpentine Heist
+    x0, y0, x1, y1 = AREA2
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            put(x, y, FILL)
+    carve(SERP_LEVER_ROOM, STONE)
+    put(SERP_LEVER[0], SERP_LEVER[1], STONE, [(LEVER, OBJECT_AID)])
+    carve(VAULT, SANDSTONE)
+    for (x, y) in ((33455, 31505), (33468, 31505), (33455, 31514), (33468, 31514)):
+        put(x, y, SANDSTONE, [CHEST])
+    for (x, y) in EXITS2:
+        put(x, y, out[(x, y, Z)]['ground'], [(FORCEFIELD, EXIT_AID)])
     return list(out.values())
 
 

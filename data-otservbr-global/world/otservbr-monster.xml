@@ -188393,4 +188393,77 @@
 	<monster centerx="33820" centery="32035" centerz="11" radius="3">
 		<monster name="Quara Looter" x="0" y="0" z="11" spawntime="60" />
 	</monster>
+	<!-- FAMILY: Bulltaur Lair (2026-12-08, 20 Years a Cook): the map had the lair without creatures; TibiaWiki BR/EN list Bulltaur Brutes, Alchemists and Forgepriests there. Squares and the number (24, one each) ours. -->
+	<monster centerx="32900" centery="32359" centerz="8" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32873" centery="32360" centerz="8" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32888" centery="32392" centerz="8" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32890" centery="32356" centerz="8" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32870" centery="32370" centerz="8" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32862" centery="32370" centerz="8" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32897" centery="32391" centerz="8" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="8" spawntime="60" />
+	</monster>
+	<monster centerx="32887" centery="32356" centerz="9" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32884" centery="32380" centerz="9" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32909" centery="32378" centerz="9" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32881" centery="32371" centerz="9" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32903" centery="32370" centerz="9" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32899" centery="32378" centerz="9" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="9" spawntime="60" />
+	</monster>
+	<monster centerx="32917" centery="32361" centerz="10" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="32910" centery="32341" centerz="10" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="32915" centery="32348" centerz="10" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="10" spawntime="60" />
+	</monster>
+	<monster centerx="32908" centery="32286" centerz="11" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32918" centery="32294" centerz="11" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32917" centery="32283" centerz="11" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32922" centery="32305" centerz="11" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32916" centery="32337" centerz="11" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32935" centery="32317" centerz="11" radius="3">
+		<monster name="Bulltaur Alchemist" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32910" centery="32299" centerz="11" radius="3">
+		<monster name="Bulltaur Forgepriest" x="0" y="0" z="11" spawntime="60" />
+	</monster>
+	<monster centerx="32913" centery="32313" centerz="11" radius="3">
+		<monster name="Bulltaur Brute" x="0" y="0" z="11" spawntime="60" />
+	</monster>
 </monsters>

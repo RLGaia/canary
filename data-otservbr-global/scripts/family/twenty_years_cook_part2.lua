@@ -56,6 +56,9 @@ function objects.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			return C.pullMachineLever(player, item, pos) or true
 		end
 	end
+	if C.useObject3 then
+		return C.useObject3(player, item, pos)
+	end
 	return false
 end
 objects:aid(Q.objectAid)
