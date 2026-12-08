@@ -103,6 +103,10 @@ monster.loot = {
 	{ id = 50264, chance = 1285 }, -- Merudri Battle Mail
 	{ id = 44753, chance = 862 }, -- Herald's Insignia
 	{ id = 44754, chance = 920 }, -- Herald's Wings
+	-- FAMILY (2026-12-08): missing upstream; TibiaWiki EN loot statistics (35 kills: 2, 1 and 1 drops)
+	{ id = 44751, chance = 5714 }, -- Gold-Scaled Sentinel
+	{ id = 44750, chance = 2857 }, -- Exalted Seal
+	{ id = 44752, chance = 2857 }, -- Crystallised Blood
 }
 
 monster.attacks = {}

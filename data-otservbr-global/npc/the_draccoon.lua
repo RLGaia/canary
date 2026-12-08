@@ -84,6 +84,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		return true
 	end
+	if C.draccoonWord then -- part 4: decide, gratitude (BR)
+		local lines = C.draccoonWord(player, message)
+		if lines then
+			npcHandler:say(lines, npc, creature)
+			return true
+		end
+	end
 	for _, e in ipairs(LORE) do
 		if MsgContains(message, e[1]) then
 			npcHandler:say(e[2], npc, creature)

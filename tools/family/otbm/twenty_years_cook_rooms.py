@@ -9,6 +9,13 @@
 #     ours: three rooms on this floor, reached by forcefields).
 #   * The Serpentine Heist (part 3): the lever room behind the Ankrahmun trashcan and the tower's treasure vault (BR: a
 #     lever room for five; the vault is where the Draccoon arrives), at 33451-33476,31494-31518.
+#   * Trash of the Titans (part 4): the pirate docks, the ship with its helm (the lever) and the open sea where the
+#     players sail as ships against the Pirate Ship and the Titano Dragon (BR: a dock, a teleport north to the ship,
+#     the helm, the bolt dock in the south, the Pirate Ship in the south-west, the dragon in the north centre), at
+#     33478-33524,31482-31514.
+#   * Nimmersatt's Brood (part 4): the Dragon Pack arena behind the lever room our map has in the breeding ground
+#     (33259,31061,13): seven levers in a row (EN/BR order), the grate in the south and the treasure chest behind it,
+#     at 33478-33504,31516-31541.
 # Every room has a way out (forcefield, action id 48828). Squares, sizes, grounds and the machine's look are ours.
 # Positions must match FamilyCook in data-otservbr-global/lib/others/family_twenty_years_cook.lua.
 #
@@ -53,6 +60,34 @@ VAULT = (33453, 31504, 33470, 31516)
 SANDSTONE = 10145  # dungeon floor, as in the time travel dungeon
 CHEST = 4073  # treasure chest (cannot be moved)
 EXITS2 = [(33461, 31496), (33470, 31516)]
+
+AREA3 = (33478, 31482, 33524, 31514)
+SEA_WALK = [4809, 4810, 4811, 4812, 4813, 4814]  # shallow water, walkable
+SEA_DEEP = [4597, 4598, 4599, 4600]  # the ocean
+DECK = 486  # a ship's deck
+HELM = 5425  # old steering wheel
+BOAT = 1761  # small boat
+BALLISTA = 5692
+DOCKS = (33479, 31506, 33484, 31512)
+DOCK_ARRIVAL = (33481, 31511)
+DOCK_TO_SHIP = (33481, 31506)  # forcefield north: to the ship (BR)
+DOCK_BOAT = (33479, 31512)  # back to Meriana (ours)
+SHIP = (33479, 31484, 33485, 31490)
+SHIP_HELM = (33482, 31485)
+SHIP_BOAT = (33479, 31490)  # back to the docks (ours)
+SEA = (33489, 31484, 33522, 31512)
+BOLT_DOCK = (33500, 31511, 33510, 31512)  # the dock in the south of the sea (BR)
+BOLT_BALLISTA = (33505, 31512)
+
+AREA4 = (33478, 31516, 33504, 31541)
+DRAGON_GROUND = 11278  # as in the breeding ground
+ARENA = (33480, 31519, 33502, 31534)
+ARENA_LEVERS = [(33482 + 3 * i, 31518) for i in range(7)]  # Maliz, Vengar, Bruton, Greedok, Vilear, Crultor, Despor
+GRATE = (33491, 31535)
+BARS = 2184
+HOARD = (33489, 31536, 33493, 31538)
+HOARD_CHEST = (33491, 31538)
+EXITS4 = [(33480, 31534), (33493, 31538)]
 
 
 def build():
@@ -109,6 +144,37 @@ def build():
         put(x, y, SANDSTONE, [CHEST])
     for (x, y) in EXITS2:
         put(x, y, out[(x, y, Z)]['ground'], [(FORCEFIELD, EXIT_AID)])
+    # part 4: Trash of the Titans
+    import random
+    rnd = random.Random(33)
+    x0, y0, x1, y1 = AREA3
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            put(x, y, rnd.choice(SEA_DEEP))
+    carve(DOCKS, WOOD)
+    put(DOCK_TO_SHIP[0], DOCK_TO_SHIP[1], WOOD, [(FORCEFIELD, EXIT_AID)])
+    put(DOCK_BOAT[0], DOCK_BOAT[1], WOOD, [(BOAT, EXIT_AID)])
+    carve(SHIP, DECK)
+    put(SHIP_HELM[0], SHIP_HELM[1], DECK, [(HELM, OBJECT_AID)])
+    put(SHIP_BOAT[0], SHIP_BOAT[1], DECK, [(BOAT, EXIT_AID)])
+    for x in range(SEA[0], SEA[2] + 1):
+        for y in range(SEA[1], SEA[3] + 1):
+            put(x, y, rnd.choice(SEA_WALK))
+    carve(BOLT_DOCK, WOOD)
+    put(BOLT_BALLISTA[0], BOLT_BALLISTA[1], WOOD, [(BALLISTA, OBJECT_AID)])
+    # part 4: Nimmersatt's Brood
+    x0, y0, x1, y1 = AREA4
+    for x in range(x0, x1 + 1):
+        for y in range(y0, y1 + 1):
+            put(x, y, FILL)
+    carve(ARENA, DRAGON_GROUND)
+    for (x, y) in ARENA_LEVERS:
+        put(x, y, DRAGON_GROUND, [(LEVER, OBJECT_AID)])
+    put(GRATE[0], GRATE[1], DRAGON_GROUND, [(BARS, OBJECT_AID)])
+    carve(HOARD, DRAGON_GROUND)
+    put(HOARD_CHEST[0], HOARD_CHEST[1], DRAGON_GROUND, [(CHEST, OBJECT_AID)])
+    for (x, y) in EXITS4:
+        put(x, y, DRAGON_GROUND, [(FORCEFIELD, EXIT_AID)])
     return list(out.values())
 
 
@@ -124,7 +190,7 @@ if __name__ == '__main__':
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
     out = os.path.join(root, 'data-otservbr-global', 'world', 'custom', 'family-twenty-years-cook.otbm')
     squares = build()
-    tiles.write(out, squares, 'Gaia Family: 20 Years a Cook, part 2 rooms (ours)')
+    tiles.write(out, squares, 'Gaia Family: 20 Years a Cook rooms (ours)')
     with open(out.replace('.otbm', '-npc.xml'), 'w') as f:
         f.write(NPC_XML)
     print('wrote %s: %d squares' % (out, len(squares)))

@@ -18,6 +18,13 @@ end
 
 local dragoliskTeleport = MoveEvent()
 function dragoliskTeleport.onStepIn(creature, item, position, fromPosition)
+	-- FAMILY (2026-12-08): the breeding ground opens only after Trash of the Titans (TibiaWiki BR/EN, 20 Years a Cook);
+	-- FamilyCook.trashcan decides (data-otservbr-global/lib/others/family_twenty_years_cook_part4.lua).
+	local player = creature:getPlayer()
+	if player and FamilyCook and FamilyCook.enabled() and FamilyCook.trashDest2 then
+		FamilyCook.trashcan(player, position, fromPosition)
+		return true
+	end
 	return teleportToDestination(creature, position)
 end
 

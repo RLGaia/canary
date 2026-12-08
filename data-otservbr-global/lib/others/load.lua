@@ -51,3 +51,4 @@ dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_retro.lua") -- FAMILY: 
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook.lua") -- FAMILY: 20 Years a Cook Quest
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook_part2.lua") -- FAMILY: 20 Years a Cook Quest, missions 4-6
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook_part3.lua") -- FAMILY: 20 Years a Cook Quest, missions 7-8
+dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook_part4.lua") -- FAMILY: 20 Years a Cook Quest, missions 9-10 and the outfit

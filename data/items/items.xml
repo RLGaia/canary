@@ -76580,6 +76580,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="floorchange" value="north"/>
 	</item>
 	<!-- FAMILY: 20 Years a Cook, the heavy catapult on the Fryclops isle (TibiaWiki BR "Heavy Catapult"; rope and basket names ours) -->
+	<!-- FAMILY: 20 Years a Cook, Trash of the Titans (TibiaWiki EN: names, 0.80 and 0.90 oz) -->
+	<item id="44351" article="a" name="balista bolt">
+		<attribute key="weight" value="80"/>
+	</item>
+	<item id="44352" article="an" name="enchanted balista bolt">
+		<attribute key="weight" value="90"/>
+	</item>
 	<item id="44410" article="a" name="rope"/>
 	<item id="44411" article="a" name="basket"/>
 	<item fromid="44412" toid="44425" article="a" name="heavy catapult"/>
@@ -77273,7 +77280,8 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="20"/>
 	</item>
-	<item id="44753" name="herald's insignia ">
+	<!-- FAMILY: name without the trailing space (20 Years a Cook addon item, 2026-12-08) -->
+	<item id="44753" name="herald's insignia">
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="weight" value="20"/>
 	</item>

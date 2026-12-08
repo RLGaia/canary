@@ -126,6 +126,7 @@ return {
 	[3105] = true, -- dirty fur
 	[3114] = true, -- skull
 	[3115] = true, -- bone
+	[3119] = true, -- broken sword
 	[3120] = true, -- mouldy cheese
 	[3123] = true, -- worn leather boots
 	[3129] = true, -- some leaves
@@ -340,6 +341,7 @@ return {
 	[5898] = true, -- bonelord eye
 	[5899] = true, -- turtle shell
 	[5901] = true, -- wood
+	[5903] = true, -- Ferumbras' hat
 	[5906] = true, -- demon dust
 	[5908] = true, -- obsidian knife
 	[5909] = true, -- white piece of cloth
