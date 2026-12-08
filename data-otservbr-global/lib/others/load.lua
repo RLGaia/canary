@@ -48,3 +48,4 @@ dofile(DATA_DIRECTORY .. "/lib/others/family_within_the_tides.lua") -- FAMILY: W
 dofile(DATA_DIRECTORY .. "/lib/others/family_podzilla.lua") -- FAMILY: The Rise of Podzilla Quest (Gunther, the sea journey, Atui, Two Lips, the Crimson Death Blossom)
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_years.lua") -- FAMILY: 25 Years of Tibia Quest (time machine, Time Travel Dungeon, pictures)
 dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_five_retro.lua") -- FAMILY: 25 Years of Tibia Quest (MUD, Lord Retro, Formal Dress)
+dofile(DATA_DIRECTORY .. "/lib/others/family_twenty_years_cook.lua") -- FAMILY: 20 Years a Cook Quest

@@ -3217,6 +3217,13 @@ Storage = {
 				AccessDoor = 47952,
 			},
 		},
+		-- FAMILY: Gaia Family server, 20 Years a Cook Quest (update 13.30, 2026-12-08). Upstream has no 13.30 block; we use
+		-- the free part of the 13.20 reserve (47953 - 47970). Used by data-otservbr-global/lib/others/family_twenty_years_cook.lua.
+		U13_30 = {
+			TwentyYearsACook = {
+				Questline = 47953, -- 1 Cheaty, 2 Draccoon: Ratha, 3 Ratha found, 4 Ghost Hunt, 5 done, 6 the rack, 7 drunk, 8 Fryclops, 9 launched, 10 crystals (part 2)
+			},
+		},
 		-- FAMILY: Gaia Family server, The Rise of Podzilla (update 13.40, 2026-12-02) - Reserved Storages 47971 - 47999.
 		-- Used by data-otservbr-global/lib/others/family_podzilla.lua and quest catalog 072.
 		U13_40 = {

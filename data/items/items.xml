@@ -76579,6 +76579,10 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="stairs"/>
 		<attribute key="floorchange" value="north"/>
 	</item>
+	<!-- FAMILY: 20 Years a Cook, the heavy catapult on the Fryclops isle (TibiaWiki BR "Heavy Catapult"; rope and basket names ours) -->
+	<item id="44410" article="a" name="rope"/>
+	<item id="44411" article="a" name="basket"/>
+	<item fromid="44412" toid="44425" article="a" name="heavy catapult"/>
 	<item id="44432" article="an" name="ancient iks ritual chalice">
 		<attribute key="description" value="An ancient chalice from the dusk of the Iksupan ritual endtimes. It's already crumbling and will not survive longer periods of transportation." />
 		<attribute key="primarytype" value="creature products"/>
@@ -76601,6 +76605,25 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="200"/>
 	</item>
+	<!-- FAMILY: 20 Years a Cook: names and texts of the quest objects and items 44525-44599 (TibiaWiki EN/BR: fryclops axe 18.00 oz, spirit containers 6.00 oz, crate of axes, ominous trashcan, potion rack, harp; flower patch, plant lever and door names ours) -->
+	<item id="44525" article="a" name="fryclops axe">
+		<attribute key="weight" value="1800"/>
+	</item>
+	<item id="44527" article="a" name="spirit container">
+		<attribute key="description" value="It is empty."/>
+		<attribute key="weight" value="600"/>
+	</item>
+	<item id="44528" article="a" name="spirit container">
+		<attribute key="description" value="It is filled with the spirit of Ratha."/>
+		<attribute key="weight" value="600"/>
+	</item>
+	<item id="44562" article="a" name="crate of axes"/>
+	<item id="44563" article="an" name="ominous trashcan"/>
+	<item id="44566" article="a" name="flower patch"/>
+	<item id="44567" article="a" name="plant lever"/>
+	<item id="44569" article="a" name="door"/>
+	<item id="44597" article="a" name="potion rack"/>
+	<item id="44599" article="a" name="harp"/>
 	<item id="44602" article="a" name="lesser guardian gem" plural="lesser guardian gems">
 		<attribute key="description" value="Shines with the strength of knights" />
 		<attribute key="loottype" value="valuable" />

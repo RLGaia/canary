@@ -3277,4 +3277,11 @@
 	<npc centerx="33355" centery="32170" centerz="7" radius="1">
 		<npc name="A Stressed Sugar Cube Worker" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<!-- FAMILY: 20 Years a Cook (2026-12-08): Cheaty and the Draccoon (TibiaWiki BR squares) -->
+	<npc centerx="32843" centery="32138" centerz="6" radius="1">
+		<npc name="Cheaty" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="32973" centery="32078" centerz="8" radius="1">
+		<npc name="The Draccoon" x="0" y="0" z="8" spawntime="60" />
+	</npc>
 </npcs>
