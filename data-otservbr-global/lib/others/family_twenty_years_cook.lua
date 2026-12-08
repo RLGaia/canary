@@ -203,8 +203,10 @@ end
 -- Returns true when the trashcan moved the player.
 function C.trashcan(player, position, fromPosition)
 	local q = C.get(player)
-	local dest
-	if position == C.TRASH.venore then
+	local dest = C.trashDest2 and C.trashDest2(position, q)
+	if dest ~= nil then
+		-- part 2 decides (false = not yet)
+	elseif position == C.TRASH.venore then
 		dest = q >= 1 and C.TRASH.lairArrival
 	elseif position == C.TRASH.lair then
 		dest = C.TRASH.venoreArrival
@@ -305,6 +307,7 @@ end
 
 -- Everyone in `box` (or on `squares`) with Questline >= need joins; the user must be one of them.
 local function gather(player, need, key, box, squares)
+	-- (also C.gather)
 	if C.task then
 		msg(player, "Someone is already busy with this task.") -- ours
 		return nil
@@ -338,7 +341,7 @@ local function gather(player, need, key, box, squares)
 		end
 	end
 	if not me then
-		msg(player, squares and "Stand on one of the flower patches first." or "You are not ready for this yet.") -- ours
+		msg(player, squares and "Stand on one of the squares next to the lever first." or "You are not ready for this yet.") -- ours
 		return nil
 	end
 	for _, p in ipairs(list) do
@@ -350,6 +353,8 @@ local function gather(player, need, key, box, squares)
 	end
 	return list
 end
+
+C.gather = gather
 
 function C.startTask(kind, list, key, options)
 	local t = { kind = kind, players = {}, n = 0, started = os.time(), token = math.random(1, 2 ^ 30), key = key }
@@ -420,10 +425,10 @@ function C.tick()
 		return
 	end
 	t.n = t.n + 1
-	local box = t.kind == "ghost" and C.APARTMENT or C.HOUSE
+	local K = C.KINDS[t.kind]
 	for cid in pairs(t.players) do
 		local p = C.player(cid)
-		if not p or not inBox(p:getPosition(), box) then
+		if not p or not K.inside(p:getPosition(), t) then
 			if p then
 				C.removeIcon(p)
 			end
@@ -437,15 +442,11 @@ function C.tick()
 	if t.done then
 		return
 	end
-	if os.time() - t.started > C.N.task then
-		C.fail("Time is up.", t.kind == "ghost" and C.KAZORDOON_BACK or C.TRASH.roomFromIsle) -- ours
+	if os.time() - t.started > (K.limit or C.N.task) then
+		C.fail("Time is up.", K.out) -- ours
 		return
 	end
-	if t.kind == "ghost" then
-		C.ghostTick(t)
-	else
-		C.fryTick(t)
-	end
+	K.tick(t)
 end
 
 -- ===== Ghost Hunt =====
@@ -844,6 +845,27 @@ function C.cutRope(player, item, toPosition)
 	return true
 end
 
+-- ===== Task kinds (part 2 adds more) =====
+C.KINDS = C.KINDS or {}
+C.KINDS.ghost = {
+	inside = function(pos)
+		return inBox(pos, C.APARTMENT)
+	end,
+	out = C.KAZORDOON_BACK,
+	tick = function(t)
+		C.ghostTick(t)
+	end,
+}
+C.KINDS.fryclops = {
+	inside = function(pos)
+		return inBox(pos, C.HOUSE)
+	end,
+	out = C.TRASH.roomFromIsle,
+	tick = function(t)
+		C.fryTick(t)
+	end,
+}
+
 -- ===== Quest log =====
 function C.describe(player)
 	local q = C.get(player)
@@ -941,5 +963,8 @@ function C.draccoonMission(player)
 		C.set(player, 10)
 		return D.crystals
 	end
-	return { "My mates are still busy with the machine. Come back later, my friend!" } -- ours (part 2 is not built yet)
+	if C.draccoonMission2 then
+		return C.draccoonMission2(player, q)
+	end
+	return { "My mates are still busy with the machine. Come back later, my friend!" } -- ours
 end

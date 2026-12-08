@@ -76605,7 +76605,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="200"/>
 	</item>
-	<!-- FAMILY: 20 Years a Cook: names and texts of the quest objects and items 44525-44599 (TibiaWiki EN/BR: fryclops axe 18.00 oz, spirit containers 6.00 oz, crate of axes, ominous trashcan, potion rack, harp; flower patch, plant lever and door names ours) -->
+	<!-- FAMILY: 20 Years a Cook: names and texts of the quest objects and items 44525-44599 (immensely powerful crystal 0.08 oz, TibiaWiki BR/EN) (TibiaWiki EN/BR: fryclops axe 18.00 oz, spirit containers 6.00 oz, crate of axes, ominous trashcan, potion rack, harp; flower patch, plant lever and door names ours) -->
 	<item id="44525" article="a" name="fryclops axe">
 		<attribute key="weight" value="1800"/>
 	</item>
@@ -76616,6 +76616,9 @@ Granted by TibiaGoals.com"/>
 	<item id="44528" article="a" name="spirit container">
 		<attribute key="description" value="It is filled with the spirit of Ratha."/>
 		<attribute key="weight" value="600"/>
+	</item>
+	<item id="44558" article="an" name="immensely powerful crystal">
+		<attribute key="weight" value="8"/>
 	</item>
 	<item id="44562" article="a" name="crate of axes"/>
 	<item id="44563" article="an" name="ominous trashcan"/>
