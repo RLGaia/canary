@@ -1974,7 +1974,10 @@ Storage = {
 			},
 			FuryGatesMiniWorldChange = {},
 			HuntingForTokens = {},
-			OpticordingSphere = {},
+			OpticordingSphere = {
+				-- FAMILY (2026-12-08): Opticording Sphere Quest (lib/others/family_opticording.lua)
+				Questline = 44111,
+			},
 			SmallSapphire = {},
 			TheGravediggerOfDrefia = {
 				QuestStart = 44200,

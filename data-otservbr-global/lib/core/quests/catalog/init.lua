@@ -73,6 +73,7 @@ local questModules = {
 	"072_podzilla", -- FAMILY: The Rise of Podzilla
 	"073_twenty_five_years", -- FAMILY: 25 Years of Tibia
 	"074_twenty_years_a_cook", -- FAMILY: 20 Years a Cook
+	"075_opticording_sphere", -- FAMILY: Opticording Sphere
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<npcs>
+	<npc centerx="32595" centery="32007" centerz="9" radius="0">
+		<npc name="Opticorder Forge" x="0" y="0" z="9" spawntime="60" />
+	</npc>
+</npcs>
