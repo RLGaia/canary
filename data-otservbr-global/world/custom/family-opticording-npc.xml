@@ -3,4 +3,7 @@
 	<npc centerx="32595" centery="32007" centerz="9" radius="0">
 		<npc name="Opticorder Forge" x="0" y="0" z="9" spawntime="60" />
 	</npc>
+	<npc centerx="32814" centery="32901" centerz="13" radius="0">
+		<npc name="Mysterious Device" x="0" y="0" z="13" spawntime="60" />
+	</npc>
 </npcs>

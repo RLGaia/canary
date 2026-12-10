@@ -24,6 +24,12 @@ function teleport.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
+	-- FAMILY: Opticording Sphere Quest (lib/others/family_opticording_part2.lua): the vortex in The Void below Dwarf
+	-- Bridge takes a player only after ten kills in its cave, and the Otherworld collapses after ten minutes (TibiaWiki BR/EN)
+	if item.actionid == 48063 and FamilyOpticording and FamilyOpticording.voidVortex and not FamilyOpticording.voidVortex(player) then
+		return true
+	end
+
 	player:teleportTo(targetPosition)
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	return true

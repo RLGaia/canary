@@ -532,7 +532,9 @@ function O.describe(player)
 		[5] = "Your sphere is aligned. Tell the chest the meaning of the first five walls of testimony: 'Manipulated from above, dancing on a string.'",
 		[6] = "The chest accepted your answer. Open it.",
 		[7] = "Open the mysterious metal egg.",
-		[8] = "You found an opticompass sphere and a rolled-up parchment in the egg. The rest of the Planegazers' trail is not open yet.",
+		[8] = "You found an opticompass sphere and a rolled-up parchment in the egg. The sphere is not complete: look for the missing part in the Otherworld below The Void, south-west of Dwarf Bridge (kill ten of its creatures to use the vortex; the Otherworld collapses after ten minutes).",
+		[9] = "Your opticording sphere is complete. Use the opticompass sphere on Krailos and find the Planegazers' analyser.",
+		[10] = "The Opticorder Analyser on Krailos is active. Optional: with a partner, say the password to the Mysterious Device in the Cosmic Chamber. The rest of the Planegazers' trail is not open yet.",
 	}
-	return texts[math.min(math.max(q, 1), 8)]
+	return texts[math.min(math.max(q, 1), #texts)]
 end

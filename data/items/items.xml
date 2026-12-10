@@ -46846,6 +46846,9 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="This strange box holds a dark sphere. It is broken and crumbles into dust any second now - but the vital key mechanism seems to be in a pristine condition"/>
 		<attribute key="weight" value="180"/>
+		<!-- FAMILY: Opticording Sphere Quest, it crumbles after one minute (TibiaWiki BR/EN) -->
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
 	</item>
 	<item id="23574" article="a" name="vortex"/>
 	<item fromid="23575" toid="23576" name="unknown item (animation?)"/>

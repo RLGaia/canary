@@ -538,6 +538,10 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	if FamilyCurseSpreads and FamilyCurseSpreads.onPick and FamilyCurseSpreads.onPick(player, target, toPosition) then
 		return true
 	end
+	-- FAMILY: Opticording Sphere Quest (lib/others/family_opticording_part2.lua): the way into the Krailos Planegazer cave
+	if FamilyOpticording and FamilyOpticording.onPick and FamilyOpticording.onPick(player, target, toPosition) then
+		return true
+	end
 	-- FAMILY: The Curse of the Full Moon (scripts/family/full_moon.lua): liquid silver from the silver veins
 	if FamilyFullMoon and FamilyFullMoon.onPick and FamilyFullMoon.onPick(player, target, toPosition) then
 		return true
