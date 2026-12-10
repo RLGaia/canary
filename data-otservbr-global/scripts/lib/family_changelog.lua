@@ -227,4 +227,5 @@ FamilyChangelog = {
 	{ "2026-12-08", "Opticording Sphere, part 1: the Planegazers' chamber under Ab'Dendriel opens with its torch bearers; take the opticording sphere from the crate, gather its seven visions around Tibia, answer the Mysterious Ornate Chest, find the Planegazers' forge in the Dwarf Mines and open the mysterious metal egg." },
 	{ "2026-12-09", "Opticording Sphere, part 2: complete the sphere with the wrecked forge in the Otherworld below Dwarf Bridge, solve the Planegazers' colour puzzle in a cave on Krailos and wake their analyser; with a partner, the Mysterious Device in the Cosmic Chamber opens the way to An Observer Eye." },
 	{ "2026-12-09", "The Rise of Podzilla: seeds thrown on fertile earth or the Rootkraken's soil and coins thrown into the generators now work." },
+	{ "2026-12-10", "Opticording Sphere, part 3: the pillars of the old gate ruin under the Gnome Deep Hub lead to the Planegazers' gate room; with its blue spectacles find the ghosts of the five sites, open the rectifier's gate to their headquarters, win the three prisoners' vocal keys and face the reflections and the Last Planegazer for The Cube." },
 }

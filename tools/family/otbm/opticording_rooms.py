@@ -24,6 +24,20 @@ Part 2 (2026-12-09):
     emerald, 5x7 platforms on water, the goal strip and the lever), the control chamber in the east (5x9 ornamented
     floor, a topaz on the start square), and An Observer Eye's room (the eye in the middle, the safe northern row, the
     fragile wall and the Opticorder Analyser behind it).
+
+Part 3 (2026-12-10):
+  * The Planegazers' gate room (floor 15, ours at the BR square of Luis' diary, 33858,32240,15; our map is empty there):
+    the skull pillar and the pillar vine in the Deep Hub ruin (33978/33982,32177,14) lead here. Wooden room with the
+    rice field, the pig and the sheep (BR), the Opticorder Rectifier, the chest with the Blue Spectacles, the diary on
+    a table, the square where the energy gate appears (north, "directly across the room", EN) and a way back (ours).
+  * The Headquarters of the Planegazers (floor 15, 33864-33960 x 32070-32144): walls and floors drawn square by square
+    from TibiaWiki EN's map "Planegazer headquarters.png" (4 pixels a square; the three prisoners' cells, the four books
+    and the gate to the Chamber of Reflections all fall on the BR/EN squares). Ghosts of a Planegazer, the three
+    prisoners (WOX, Yielothax, Glimpse of Allusion), the gate at 33954,32076 (BR). Arrival from the energy gate and the
+    way back: the south-west room (ours).
+  * The Chamber of Reflections (floor 15, ours east of the headquarters): a lever room with five squares (BR) and the
+    boss room with five small prisons to the north (BR/EN: Last Planegazer, Reflection of Obujos, of a Mage, of
+    Mawhawk, an empty one), each with the imprisoned reflection's figure (client objects 27614-27617).
 """
 import os
 import sys
@@ -83,6 +97,7 @@ def build():
     put(BLOCK_POS[0], BLOCK_POS[1], WOOD, [(BLOCK, OBJECT_AID)])
     put(TABLE_POS[0], TABLE_POS[1], WOOD, [TABLE])
     build2(out)
+    build3(out)
     return list(out.values())
 
 
@@ -177,6 +192,211 @@ def build2(out):
     put(E_ANALYSER[0], E_ANALYSER[1], CZ, STONE, [(ANALYSER_C, OBJECT_AID)])
     put(E_EXIT[0], E_EXIT[1], CZ, STONE, [(FIELD, EXIT_AID)])
 
+
+# ===== Part 3 =====
+# stone wall pieces by the walls next to them (E, W, S, N); the map uses this set (1294-1304) everywhere
+WALL_BY_SIDES = {'EW': 1295, 'E': 1295, 'W': 1295, 'SN': 1294, 'S': 1294, 'N': 1294, '': 1294,
+                 'ES': 1296, 'WS': 1297, 'WN': 1298, 'EN': 1299, 'WSN': 1300, 'ESN': 1301, 'EWN': 1302,
+                 'EWS': 1303, 'EWSN': 1304}
+GRASS = 106
+DIRT = 103
+RICE = (10126, 10127, 10128, 10129)
+RECTIFIER = 27588
+SPECTACLES_CHEST = 4073  # treasure chest (immovable; ours)
+BOOK = 2824
+TELEPORT = 27589  # the energy gate's look (client "teleport", EN: Energy Gate)
+FIGURES = (27617, 27616, 27615, 27614, None)  # Last Planegazer, Obujos, a Mage, Mawhawk, empty (BR, left to right)
+
+GZ = 15
+G_FLOOR = (33846, 32233, 33862, 32247)
+G_FIELD = (33847, 32235, 33849, 32245)
+G_RECTIFIER = (33855, 32240)
+G_CHEST = (33856, 32240)
+G_TABLE = (33858, 32240)  # BR: Diary of Luis, Gatekeeper of the Planegazers
+G_ARRIVAL = (33855, 32246)
+G_EXIT = (33862, 32247)
+
+HQ_X, HQ_Y = 33864, 32070
+HQ_ROWS = (
+    '                                                ##########################',
+    '                                                #........................#',
+    '                                                #........................#',
+    '                                                #..####################..#           #########',
+    '                                                #..#                  #..#           #.......#',
+    '                                                #..######             #..#           #.......#',
+    '           #########                            #..##...#             #..#           #.......#',
+    '           #.......#                            #.......#             #..#           #.......#',
+    '           #.......#                            #..##...#             #..#           #.......#',
+    '           #..##...#                            #..##...#             #..#        ####.......####',
+    '           #.......#                            #..##...#             #..#        #.............#',
+    '           #.......#                            #..######             #..#        #.............#',
+    '           ####.####                            #..#                  #..#        #..#########..#',
+    '     ##########.#################               #..######             #..#        #..#       #..#',
+    '     #..........................#               #..##...#       #######..#        #..#       #..#',
+    '     #..........................#               #..##...#       #....##..#        #..#       #..#',
+    '######..##############.#######..#               #.......#       #....##..#        #..#       #..#',
+    '#...##..#         ####.####  #..#  ############ #..##...#       #....##..#        #..#       #..#',
+    '#...##..#         #.......#  #..#  #..........# #..##...#       #........#        #..#       #..#',
+    '#...##..#         #.......#  #..#  #..........# #..######       #....##..#        #..#       #..#',
+    '#.......#         #.......#  #..#  #...####...# #..#            #....##..#        #..#       #..#',
+    '#...##..#         #.......#  #..#  #..........# #..#            #....##..#        #..#       #..#',
+    '#...##..#         #.......#  #..#  #..........# #..#            #######..#        #..#       #..#',
+    '#...##..#         #########  #..#  #..........# #..#                  #..#        #..#       #..#',
+    '######..########             #..#  #####.###### #..#                  #..#        #..#       #..#',
+    '     #..##.....#             #..########.########..####################..##########..#########..#',
+    '     #..##.....#             #..................................................................#',
+    '     #..##.....#             #..................................................................#',
+    '     #......#..#             #..################..############.###############################..#',
+    '     #..##..#..#             #..#              #..#        ###.###                           #..#',
+    '     #..##.....#             #..#######        #..#        #.....#                           #..#',
+    '     #..##.....#             #..##....#        #..#        #.....#                           #..#',
+    '     #..########             #..##....#        #..#        #.....#                           #..#',
+    '     #..#                    #.......##        #..#        #.....#                           #..#',
+    '     #..#                    #..##...##        #..#        #.....#                           #..#',
+    '     #..#                    #..##....#        #..#        #.....#                           #..#',
+    '     #..#                    #..##....#        #..#        #######                           #..#',
+    '     #..#                    #..#######        #..#                                          #..#',
+    '     #..######################..#              #..#                                          #..#',
+    '     #..........................#              #..#                                          #..#',
+    '     #..........................#              #..#                                          #..#',
+    '     ###########..############..#              #..#     ##############   ##############      #..#',
+    '               #..#          #..#              #..#     #............#   #............#      #..#',
+    '               #..#          #..#              #..#     #............#   #............#      #..#',
+    '               #..#          #..#              #..#     #..########..#   #..########..#      #..#',
+    '               #..#          #..######         #..#     #..#.g#Gg.#..#   #..#w  www#..#      #..#',
+    '               #..#          #..##...#         #..#######..#.bb#g.#..#####..#wwww#w#..########..#',
+    '               #..#          #..##...#         #...........#.bb#g.#.........#wwbwww#............#',
+    '               #..#          #.......#         #...........#.gg#g.#.........########............#',
+    '               #..#          #..##...#         #..#######..#.gggg.#..#####..#......#..###########',
+    '               #..#          #..##...#         #..#     #..#......#..#   #..#......#..#',
+    '               #..#          #..######         #..#     #..####.###..#   #..####.###..#',
+    '               #..#          #..#              #..#     #............#   #............#',
+    '               #..#          #..#              #..#     #............#   #............#',
+    '               #..#          #..#              #..#     ##############   ##############',
+    '               #..#          #..#              #..#',
+    '           #####..#####      #..################..#',
+    '           #..........#      #....................#',
+    '          g#..........#      #....................#',
+    '          g#..........#      ###################..#',
+    '           #..........#                        #..#',
+    '            ..........#                        #..#     ##############',
+    '           g .........#                        #..#     #............#',
+    '          gg..........#                        #..#     #............#',
+    '          ggg.. ..                             #..#     #..########..#',
+    '         ggggggggg                             #..#     #..#.yy#s.#..#',
+    '      ggggggg ggg                              #..#######..#.ysss.#..#',
+    '      ggggggggggg                              #...........#.yyoo.#..#',
+    '         gggggggggg                            #...........#.yooo.#..#',
+    '    g     gggggggg                             ##########..#.ooso.#..#',
+    '                gg                                      #..#......#..#',
+    '                                                        #..####.###..#',
+    '                                                        #............#',
+    '                                                        #............#',
+    '                                                        ##############',
+)
+
+HQ_TP = (33954, 32076)  # BR: the gate to the Chamber of Reflections
+HQ_EXIT = (33878, 32132)  # ours: back to the gate room
+HQ_BOOKS = ((33919, 32086), (33901, 32092), (33907, 32090), (33877, 32080))  # BR: council, Dolis I, savant, Dolis II
+HQ_NPC_SQUARES = ((33927, 32117), (33944, 32117), (33928, 32137))  # BR/EN: Glimpse, WOX, Yielothax
+GHOSTS = ((33889, 32109), (33916, 32096), (33946, 32096), (33958, 32110), (33904, 32127), (33898, 32118))
+
+L_FLOOR = (33987, 32099, 33997, 32103)
+L_EXIT = (33987, 32101)
+L_TILES = (33991, 32101, 33995, 32101)
+L_LEVER = (33996, 32101)
+B_FLOOR = (33985, 32111, 33999, 32123)
+B_CELLS = (33986, 33989, 33992, 33995, 33998)
+B_CELL_Y = (32107, 32110)
+B_EXIT = (33992, 32123)
+
+
+def autowalls(put, floors, z, ground, extra_walls=()):
+    """Walls on every square next to the floor (8 directions) that is not floor, pieces by their wall neighbours."""
+    walls = set(extra_walls)
+    for (x, y) in floors:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if (x + dx, y + dy) not in floors:
+                    walls.add((x + dx, y + dy))
+    for (x, y) in walls:
+        sides = ''.join(s for s, d in (('E', (1, 0)), ('W', (-1, 0)), ('S', (0, 1)), ('N', (0, -1)))
+                        if (x + d[0], y + d[1]) in walls)
+        put(x, y, z, ground, [WALL_BY_SIDES[sides]])
+
+
+def box(b):
+    return {(x, y) for x in range(b[0], b[2] + 1) for y in range(b[1], b[3] + 1)}
+
+
+def build3(out):
+    def put(x, y, z, ground, items=()):
+        out[(x, y, z)] = {'pos': (x, y, z), 'ground': ground, 'items': list(items)}
+
+    # the gate room
+    floors = box(G_FLOOR)
+    autowalls(put, floors, GZ, WOOD)
+    for (x, y) in floors:
+        put(x, y, GZ, WOOD)
+    for (x, y) in box(G_FIELD):
+        put(x, y, GZ, DIRT, [RICE[(x + y) % 4]] if x != G_FIELD[0] + 1 else [])
+    put(G_RECTIFIER[0], G_RECTIFIER[1], GZ, WOOD, [(RECTIFIER, OBJECT_AID)])
+    put(G_CHEST[0], G_CHEST[1], GZ, WOOD, [(SPECTACLES_CHEST, OBJECT_AID)])
+    put(G_TABLE[0], G_TABLE[1], GZ, WOOD, [TABLE, BOOK])
+    put(G_EXIT[0], G_EXIT[1], GZ, WOOD, [(FIELD, EXIT_AID)])
+
+    # the headquarters, from the EN map
+    for j, row in enumerate(HQ_ROWS):
+        for i, c in enumerate(row):
+            x, y = HQ_X + i, HQ_Y + j
+            if c == ' ':
+                continue
+            if c == '#' and (x, y) not in HQ_NPC_SQUARES:
+                continue  # walls below
+            ground = {'g': GRASS, 'b': DIRT, 'y': ORNAMENT, 'o': ORNAMENT, 's': ORNAMENT}.get(c, STONE)
+            if c == 'w' and (x, y) not in HQ_NPC_SQUARES:
+                ground = WATER
+            put(x, y, GZ, ground)
+    walls = {(HQ_X + i, HQ_Y + j) for j, row in enumerate(HQ_ROWS) for i, c in enumerate(row)
+             if c == '#' and (HQ_X + i, HQ_Y + j) not in HQ_NPC_SQUARES}
+    for (x, y) in walls:
+        sides = ''.join(s for s, d in (('E', (1, 0)), ('W', (-1, 0)), ('S', (0, 1)), ('N', (0, -1)))
+                        if (x + d[0], y + d[1]) in walls)
+        put(x, y, GZ, STONE, [WALL_BY_SIDES[sides]])
+    put(HQ_TP[0], HQ_TP[1], GZ, STONE, [(TELEPORT, EXIT_AID)])
+    put(HQ_EXIT[0], HQ_EXIT[1], GZ, STONE, [(FIELD, EXIT_AID)])
+    for (x, y) in HQ_BOOKS:
+        put(x, y, GZ, STONE, [TABLE, BOOK])
+
+    # the Chamber of Reflections
+    lever_floor = box(L_FLOOR)
+    boss_floor = box(B_FLOOR)
+    for cx in B_CELLS:
+        boss_floor |= {(cx, y) for y in range(B_CELL_Y[0], B_CELL_Y[1] + 1)}
+    autowalls(put, lever_floor, GZ, STONE)
+    autowalls(put, boss_floor, GZ, STONE)
+    for (x, y) in lever_floor | boss_floor:
+        put(x, y, GZ, STONE)
+    for x in range(L_TILES[0], L_TILES[2] + 1):
+        put(x, L_TILES[1], GZ, ORNAMENT)
+    put(L_LEVER[0], L_LEVER[1], GZ, STONE, [(LEVER, OBJECT_AID)])
+    put(L_EXIT[0], L_EXIT[1], GZ, STONE, [(FIELD, EXIT_AID)])
+    for cx, fig in zip(B_CELLS, FIGURES):
+        put(cx, B_CELL_Y[0], GZ, ORNAMENT, [fig] if fig else [])
+    put(B_EXIT[0], B_EXIT[1], GZ, STONE, [(FIELD, EXIT_AID)])
+
+
+def monster_xml():
+    lines = ['<?xml version="1.0"?>', '<monsters>']
+    spawns = [((33852, 32244), 2, ['Pig', 'Sheep'])] + [(g, 3, ['Ghost of a Planegazer']) for g in GHOSTS]
+    for (cx, cy), radius, names in spawns:
+        lines.append('\t<monster centerx="%d" centery="%d" centerz="%d" radius="%d">' % (cx, cy, GZ, radius))
+        for k, name in enumerate(names):
+            lines.append('\t\t<monster name="%s" x="%d" y="0" z="%d" spawntime="%d" />' % (name, k, GZ, 180 if 'Ghost' in name else 60))
+        lines.append('\t</monster>')
+    lines.append('</monsters>')
+    return '\n'.join(lines) + '\n'
+
 NPC_XML = '''<?xml version="1.0"?>
 <npcs>
 	<npc centerx="32595" centery="32007" centerz="9" radius="0">
@@ -184,6 +404,15 @@ NPC_XML = '''<?xml version="1.0"?>
 	</npc>
 	<npc centerx="32814" centery="32901" centerz="13" radius="0">
 		<npc name="Mysterious Device" x="0" y="0" z="13" spawntime="60" />
+	</npc>
+	<npc centerx="33927" centery="32117" centerz="15" radius="0">
+		<npc name="Glimpse of Allusion" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="33944" centery="32117" centerz="15" radius="0">
+		<npc name="WOX" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="33928" centery="32137" centerz="15" radius="0">
+		<npc name="Yielothax (NPC)" x="0" y="0" z="15" spawntime="60" />
 	</npc>
 </npcs>
 '''
@@ -195,4 +424,6 @@ if __name__ == '__main__':
     tiles.write(out, squares, 'Gaia Family: Opticording Sphere rooms (ours)')
     with open(out.replace('.otbm', '-npc.xml'), 'w') as f:
         f.write(NPC_XML)
+    with open(out.replace('.otbm', '-monster.xml'), 'w') as f:
+        f.write(monster_xml())
     print('wrote %s: %d squares' % (out, len(squares)))

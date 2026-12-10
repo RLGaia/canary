@@ -6,4 +6,13 @@
 	<npc centerx="32814" centery="32901" centerz="13" radius="0">
 		<npc name="Mysterious Device" x="0" y="0" z="13" spawntime="60" />
 	</npc>
+	<npc centerx="33927" centery="32117" centerz="15" radius="0">
+		<npc name="Glimpse of Allusion" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="33944" centery="32117" centerz="15" radius="0">
+		<npc name="WOX" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="33928" centery="32137" centerz="15" radius="0">
+		<npc name="Yielothax (NPC)" x="0" y="0" z="15" spawntime="60" />
+	</npc>
 </npcs>

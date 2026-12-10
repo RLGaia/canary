@@ -119,6 +119,9 @@ function startup.onStartup()
 		if O.startup2 then
 			O.startup2()
 		end
+		if O.startup3 then
+			O.startup3()
+		end
 	end
 	return true
 end

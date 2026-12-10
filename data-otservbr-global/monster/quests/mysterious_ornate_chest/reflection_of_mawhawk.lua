@@ -1,3 +1,6 @@
+-- FAMILY (2026-12-10, Opticording Sphere Quest part 3): loot as TibiaWiki EN/BR say (upstream had Mawhawk's own;
+-- counts EN, chances ours); health 22,500, half of the wikis' 45,000 (our rule for bosses over 20,000; EN: a boss,
+-- no Bosstiary entry here).
 local mType = Game.createMonsterType("Reflection of Mawhawk")
 local monster = {}
 
@@ -13,8 +16,8 @@ monster.outfit = {
 	lookMount = 0,
 }
 
-monster.health = 45000
-monster.maxHealth = 45000
+monster.health = 22500
+monster.maxHealth = 22500
 monster.race = "blood"
 monster.corpse = 21004
 monster.speed = 135
@@ -63,24 +66,14 @@ monster.voices = {
 }
 
 monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 198 }, -- gold coin
-	{ id = 3035, chance = 67610, maxCount = 3 }, -- platinum coin
-	{ id = 9058, chance = 390 }, -- gold ingot
-	{ id = 5911, chance = 3230 }, -- red piece of cloth
-	{ id = 5878, chance = 14710 }, -- minotaur leather
-	{ id = 11472, chance = 6580, maxCount = 2 }, -- minotaur horn
-	{ id = 21201, chance = 13160 }, -- execowtioner mask
-	{ id = 239, chance = 11480 }, -- great health potion
-	{ id = 238, chance = 10060 }, -- great mana potion
-	{ id = 3577, chance = 7230 }, -- meat
-	{ id = 9057, chance = 5810, maxCount = 2 }, -- small topaz
-	{ id = 3030, chance = 4520, maxCount = 2 }, -- small ruby
-	{ id = 7412, chance = 900 }, -- butcher's axe
-	{ id = 3381, chance = 770 }, -- crown armor
-	{ id = 21176, chance = 1420 }, -- execowtioner axe
-	{ id = 3318, chance = 770 }, -- knight axe
-	{ id = 7413, chance = 390 }, -- titan axe
-	{ id = 7401, chance = 520 }, -- minotaur trophy
+	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
+	{ id = 3035, chance = 100000, maxCount = 46 }, -- platinum coin
+	{ id = 20062, chance = 30000, maxCount = 2 }, -- cluster of solace
+	{ id = 16122, chance = 30000, maxCount = 9 }, -- green crystal splinter
+	{ id = 16124, chance = 30000, maxCount = 9 }, -- blue crystal splinter
+	{ id = 16123, chance = 30000, maxCount = 9 }, -- brown crystal splinter
+	{ id = 20198, chance = 20000 }, -- frazzle tongue
+	{ id = 20264, chance = 20000, maxCount = 2 }, -- unrealized dream
 }
 
 monster.attacks = {

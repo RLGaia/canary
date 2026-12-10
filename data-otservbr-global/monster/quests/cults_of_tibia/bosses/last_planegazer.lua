@@ -1,7 +1,13 @@
+-- FAMILY (2026-12-10, Opticording Sphere Quest part 3): upstream's file was a placeholder (minotaur loot, a 45 melee).
+-- Now TibiaWiki EN/BR: 10,000 experience, damage taken EN (earth 0%, fire 65%, death 30%, energy 55%, ice 60%; "all
+-- elements but death"), loot BR/EN (Withered Scalp, Withered Pauldrons; chances ours). The Cube is not in the loot:
+-- every fighter in the chamber gets one when it dies (BR; FamilyOpticording.reflectionDeath), so no reward chest.
+-- Health 25,000: half of the wikis' 50,000, our rule for bosses over 20,000 (it has no Bosstiary entry here).
+-- Attacks ours (the wikis list none; EN: "similar in strength to the Reflection of Obujos", melee).
 local mType = Game.createMonsterType("Last Planegazer")
 local monster = {}
 
-monster.description = "Last Planegazer"
+monster.description = "the Last Planegazer"
 monster.experience = 10000
 monster.outfit = {
 	lookType = 1044,
@@ -13,8 +19,8 @@ monster.outfit = {
 	lookMount = 0,
 }
 
-monster.health = 50000
-monster.maxHealth = 50000
+monster.health = 25000
+monster.maxHealth = 25000
 monster.race = "blood"
 monster.corpse = 27613
 monster.speed = 125
@@ -38,7 +44,7 @@ monster.flags = {
 	hostile = true,
 	convinceable = false,
 	pushable = false,
-	rewardBoss = true,
+	rewardBoss = false,
 	illusionable = false,
 	canPushItems = true,
 	canPushCreatures = false,
@@ -63,22 +69,15 @@ monster.voices = {
 }
 
 monster.loot = {
-	{ id = 3031, chance = 65700, maxCount = 15 }, -- gold coin
-	{ id = 3410, chance = 20000 }, -- plate shield
-	{ id = 3286, chance = 12900 }, -- mace
-	{ id = 3358, chance = 10000 }, -- chain armor
-	{ id = 3354, chance = 7800 }, -- brass helmet
-	{ id = 3264, chance = 5000 }, -- sword
-	{ id = 3577, chance = 5000 }, -- meat
-	{ id = 3274, chance = 4000 }, -- axe
-	{ id = 11472, chance = 2000, maxCount = 2 }, -- minotaur horn
-	{ id = 5878, chance = 980 }, -- minotaur leather
-	{ id = 3457, chance = 310 }, -- shovel
-	{ id = 3056, chance = 120 }, -- bronze amulet
+	{ id = 27608, chance = 30000 }, -- withered scalp
+	{ id = 27607, chance = 30000 }, -- withered pauldrons
+	{ id = 3035, chance = 100000, maxCount = 30 }, -- platinum coin (ours)
 }
 
 monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -45 },
+	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -700 },
+	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -500, length = 5, spread = 0, effect = CONST_ME_GROUNDSHAKER, target = false },
+	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_MANADRAIN, minDamage = -100, maxDamage = -300, range = 7, radius = 3, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_PURPLEENERGY, target = true },
 }
 
 monster.defenses = {

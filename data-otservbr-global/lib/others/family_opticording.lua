@@ -534,7 +534,12 @@ function O.describe(player)
 		[7] = "Open the mysterious metal egg.",
 		[8] = "You found an opticompass sphere and a rolled-up parchment in the egg. The sphere is not complete: look for the missing part in the Otherworld below The Void, south-west of Dwarf Bridge (kill ten of its creatures to use the vortex; the Otherworld collapses after ten minutes).",
 		[9] = "Your opticording sphere is complete. Use the opticompass sphere on Krailos and find the Planegazers' analyser.",
-		[10] = "The Opticorder Analyser on Krailos is active. Optional: with a partner, say the password to the Mysterious Device in the Cosmic Chamber. The rest of the Planegazers' trail is not open yet.",
+		[10] = "The Opticorder Analyser on Krailos is active. Optional: with a partner, say the password to the Mysterious Device in the Cosmic Chamber. Then look for another Planegazer site under the Gnome Deep Hub: use the skull pillar and the pillar vine of the old gate ruin in Gnomus' task area.",
+		[11] = "You found blue spectacles in the Planegazers' gate room under the Gnome Deep Hub. Use them at the five Planegazer sites to see their ghosts: the gate room, Ab'Dendriel, Kazordoon, Krailos and the hidden room below the Rathleton sewers.",
+		[12] = "You saw the ghosts of all five sites. Use the Opticorder Rectifier in the gate room while you carry your complete opticording sphere.",
+		[13] = "A gate leads into the Headquarters of the Planegazers. Greet its three prisoners with the password and win their vocal keys.",
+		[14] = "You have the three vocal keys. Take the gate in the north-east of the headquarters to the Chamber of Reflections and defeat the reflections and the Last Planegazer (up to five players).",
+		[15] = "You defeated the Last Planegazer and took The Cube. The rest of the Planegazers' trail is not open yet.",
 	}
 	return texts[math.min(math.max(q, 1), #texts)]
 end

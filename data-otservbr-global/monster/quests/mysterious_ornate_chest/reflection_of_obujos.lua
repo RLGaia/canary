@@ -1,3 +1,5 @@
+-- FAMILY (2026-12-10, Opticording Sphere Quest part 3): loot completed from TibiaWiki EN/BR (eye of a deepling,
+-- Obujos' shell, giant shimmering pearl; chances ours).
 local mType = Game.createMonsterType("Reflection of Obujos")
 local monster = {}
 
@@ -66,6 +68,9 @@ monster.loot = {
 	{ id = 13998, chance = 100000 }, -- depth scutum
 	{ id = 13991, chance = 1285 }, -- deepling axe
 	{ id = 13999, chance = 1285, unique = true }, -- ornate legs
+	{ id = 12730, chance = 20000 }, -- eye of a deepling
+	{ id = 281, chance = 10000 }, -- giant shimmering pearl
+	{ id = 14023, chance = 500 }, -- Obujos' shell (EN: very rare)
 }
 
 monster.attacks = {

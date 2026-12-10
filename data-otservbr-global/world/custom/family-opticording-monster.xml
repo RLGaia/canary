@@ -1,2 +1,25 @@
 <?xml version="1.0"?>
-<monsters />
+<monsters>
+	<monster centerx="33852" centery="32244" centerz="15" radius="2">
+		<monster name="Pig" x="0" y="0" z="15" spawntime="60" />
+		<monster name="Sheep" x="1" y="0" z="15" spawntime="60" />
+	</monster>
+	<monster centerx="33889" centery="32109" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+	<monster centerx="33916" centery="32096" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+	<monster centerx="33946" centery="32096" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+	<monster centerx="33958" centery="32110" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+	<monster centerx="33904" centery="32127" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+	<monster centerx="33898" centery="32118" centerz="15" radius="3">
+		<monster name="Ghost of a Planegazer" x="0" y="0" z="15" spawntime="180" />
+	</monster>
+</monsters>
