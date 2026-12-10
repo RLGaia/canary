@@ -619,7 +619,7 @@ plant:register()
 
 -- A seed thrown on fertile earth grows a blooming tower for a minute (BR/EN).
 local fertile = MoveEvent()
-function fertile.onAddItem(moveitem, position)
+function fertile.onAddItem(moveitem, tileitem, position)
 	if not enabled() or not G.active or not P.TOWERS[moveitem:getId()] then
 		return true
 	end
@@ -644,11 +644,27 @@ function fertile.onAddItem(moveitem, position)
 	end
 	return true
 end
-fertile:type("additem")
-for _, pos in ipairs(B.fertile) do
-	fertile:position(pos)
+-- FAMILY engine note (2026-12-09): an "additem" MoveEvent registered by position never fires in Canary v3.6.1 (the
+-- type always becomes the item-on-tile kind), so the squares' grounds carry an action id from startup instead.
+local function groundAid(name, positions, aid)
+	local ev = GlobalEvent(name)
+	function ev.onStartup()
+		for _, pos in ipairs(positions) do
+			local tile = Tile(pos)
+			local ground = tile and tile:getGround()
+			if ground then
+				ground:setActionId(aid)
+			end
+		end
+		return true
+	end
+	ev:register()
 end
+local FERTILE_AID = 48833
+fertile:type("additem")
+fertile:aid(FERTILE_AID)
 fertile:register()
+groundAid("FamilyPodzillaFertileAid", B.fertile, FERTILE_AID)
 
 -- The squares a tower's spell reaches (EN: each colour its own pattern; the patterns are ours). Part 4 uses it for
 -- the towers in The Rootkraken's arena (def from P.ROOT_TOWERS).

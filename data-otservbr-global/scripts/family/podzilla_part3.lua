@@ -788,17 +788,37 @@ function P.coinToss(item, position)
 end
 
 local coin = MoveEvent()
-function coin.onAddItem(moveitem, position)
+function coin.onAddItem(moveitem, tileitem, position)
 	if enabled() and moveitem:getId() == 3031 then
 		P.coinToss(moveitem, position)
 	end
 	return true
 end
-coin:type("additem")
-for _, way in ipairs(CO.ways) do
-	coin:position(way.generator)
+-- FAMILY engine note (2026-12-09): an "additem" MoveEvent registered by position never fires in Canary v3.6.1 (the
+-- type always becomes the item-on-tile kind), so the squares' grounds carry an action id from startup instead.
+local function groundAid(name, positions, aid)
+	local ev = GlobalEvent(name)
+	function ev.onStartup()
+		for _, pos in ipairs(positions) do
+			local tile = Tile(pos)
+			local ground = tile and tile:getGround()
+			if ground then
+				ground:setActionId(aid)
+			end
+		end
+		return true
+	end
+	ev:register()
 end
+local COIN_AID = 48834
+local generators = {}
+for _, way in ipairs(CO.ways) do
+	generators[#generators + 1] = way.generator
+end
+coin:type("additem")
+coin:aid(COIN_AID)
 coin:register()
+groundAid("FamilyPodzillaCoinAid", generators, COIN_AID)
 
 local coinTime = GlobalEvent("FamilyPodzillaCoinTime")
 function coinTime.onThink(interval)

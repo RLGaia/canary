@@ -395,19 +395,36 @@ function P.rootCoin(item, position)
 end
 
 local coin = MoveEvent()
-function coin.onAddItem(moveitem, position)
+function coin.onAddItem(moveitem, tileitem, position)
 	if enabled() and moveitem:getId() == P.ITEM.coin then
 		P.rootCoin(moveitem, position)
 	end
 	return true
 end
+-- FAMILY engine note (2026-12-09): an "additem" MoveEvent registered by position never fires in Canary v3.6.1 (the
+-- type always becomes the item-on-tile kind), so the squares' grounds carry an action id from startup instead.
+local function groundAid(name, positions, aid)
+	local ev = GlobalEvent(name)
+	function ev.onStartup()
+		for _, pos in ipairs(positions) do
+			local tile = Tile(pos)
+			local ground = tile and tile:getGround()
+			if ground then
+				ground:setActionId(aid)
+			end
+		end
+		return true
+	end
+	ev:register()
+end
 coin:type("additem")
-coin:position(R.generator)
+coin:aid(48835)
 coin:register()
+groundAid("FamilyPodzillaRootCoinAid", { R.generator }, 48835)
 
 -- Preserved seeds on the soil grow blooming towers for a minute (EN, optional).
 local soil = MoveEvent()
-function soil.onAddItem(moveitem, position)
+function soil.onAddItem(moveitem, tileitem, position)
 	if not enabled() or not RG.active or not P.ROOT_TOWERS[moveitem:getId()] then
 		return true
 	end
@@ -433,10 +450,9 @@ function soil.onAddItem(moveitem, position)
 	return true
 end
 soil:type("additem")
-for _, pos in ipairs(R.soil) do
-	soil:position(pos)
-end
+soil:aid(48836)
 soil:register()
+groundAid("FamilyPodzillaSoilAid", R.soil, 48836)
 
 function P.rootTowersCast()
 	for k, t in pairs(RG.towers) do
